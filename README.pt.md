@@ -105,6 +105,49 @@ Linha de canal **vazio**: `N,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 
 ---
 
+## Bônus: a mesma lista de canais num Baofeng UV-5R (via Chirp)
+
+Manter o **mesmo número de memória + nome** em vários rádios (FT-5DR, um rádio móvel, um
+Baofeng UV-5R...) facilita muito operar vários equipamentos sem ter que decorar onde cada
+repetidora está em cada um. O [`CHIRP`](https://chirpmyradio.com/) é o programador open-source
+mais usado pela família Baofeng, e ele tem o próprio "erro de importação" — diferente do da
+ADMS-14: no macOS, **`File → Open` / importar um `.csv`** fica cinza ou simplesmente não
+carrega.
+
+**O jeito que funciona:** não usar File → Open. Em vez disso:
+
+1. Abra seu `.csv` como **texto puro** e selecione tudo (linha de cabeçalho + todas as linhas de dados).
+2. Copie (`Cmd+C` / `Ctrl+C`).
+3. No Chirp, com o arquivo/imagem do rádio já aberto na aba **Memórias**, clique na primeira
+   célula da linha 1 (coluna `Location`/`Frequência`).
+4. Cole (`Cmd+V` / `Ctrl+V`). O Chirp preenche todas as linhas de uma vez a partir da área de
+   transferência.
+5. `Upload to radio`.
+
+Esse também acabou sendo o jeito mais rápido de **restaurar nomes de canal corrompidos**: se
+um UV-5R perde as tags alfanuméricas (frequência/tom intactos, nome em branco — aconteceu
+depois de alguma edição pelo próprio menu do rádio), colar a tabela completa de novo resolve
+tudo de uma vez, em vez de redigitar cada nome manualmente.
+
+O cabeçalho CSV genérico do Chirp (pra um rádio da família Baofeng) é um pouco diferente do
+da FT5D/ADMS-14 acima — veja [`CHIRP_UV5R_example.csv`](CHIRP_UV5R_example.csv) pra um
+template mínimo cobrindo simplex, repetidoras +/- com tom, uma repetidora UHF com offset maior,
+e um canal estilo satélite (sem offset). Colunas principais:
+
+```
+Location, Name, Frequency, Duplex (+/-/vazio), Offset, Tone (Tone/vazio),
+rToneFreq, cToneFreq, DtcsCode, DtcsPolarity, RxDtcsCode, CrossMode (Tone->Tone),
+Mode (FM), TStep, Skip, Power (ex: 4.0W), Comment, URCALL, RPT1CALL, RPT2CALL, DVCODE
+```
+
+Observações:
+- `Name` é alfanumérico puro, mesma restrição da FT5D (evite espaços/underscore).
+- Um Baofeng UV-5R comum sintoniza normalmente só **136–174 MHz e 400–480 MHz** — não sintoniza
+  aeronáutica (108–137 MHz AM); essas memórias simplesmente são ignoradas/rejeitadas.
+- Potência é um valor literal tipo `4.0W` / `1.0W` (não `High`/`Low` como no lado FT5D).
+
+---
+
 ## Créditos / Licença
 
 Documentado por um radioamador com ajuda de uma IA, junho/julho 2026. Livre pra usar e

@@ -107,6 +107,48 @@ An **empty** channel row is just: `N,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 
 ---
 
+## Bonus: same channel list on a Baofeng UV-5R (via Chirp)
+
+Keeping the **same channel number + name** across radios (FT-5DR, a mobile rig, a Baofeng
+UV-5R...) makes it much easier to operate several radios without re-learning where each
+repeater lives. [`CHIRP`](https://chirpmyradio.com/) is the open-source programmer most
+Baofeng-family radios use, and it has its own, unrelated "Import error": on macOS,
+**`File → Open` / Import-from-file for a `.csv` is broken** (stays greyed out / silently
+fails to load).
+
+**Workaround that works:** don't use File → Open. Instead:
+
+1. Open your `.csv` as **plain text** and select everything (the header row + all data rows).
+2. Copy it (`Cmd+C` / `Ctrl+C`).
+3. In Chirp, with the radio's image/file already open on the **Memories** tab, click the
+   first cell of row 1 (the `Location`/`Frequency` cell).
+4. Paste (`Cmd+V` / `Ctrl+V`). Chirp fills in every row from the clipboard in one shot.
+5. `Upload to radio`.
+
+This also turned out to be the fastest way to **restore corrupted channel names**: if a UV-5R
+loses its alpha tags (frequencies/tones intact, names blank — happened to us after some editing
+in the radio's own menu), re-pasting the full table fixes it in one step instead of retyping
+every name by hand.
+
+Chirp's generic CSV header (for a Baofeng-family radio) is a bit different from the FT5D/ADMS-14
+one above — see [`CHIRP_UV5R_example.csv`](CHIRP_UV5R_example.csv) for a minimal template
+covering simplex, +/- repeaters with tone, a UHF repeater with a wider offset, and a simplex
+satellite-style channel (no offset). Key columns:
+
+```
+Location, Name, Frequency, Duplex (+/-/blank), Offset, Tone (Tone/blank),
+rToneFreq, cToneFreq, DtcsCode, DtcsPolarity, RxDtcsCode, CrossMode (Tone->Tone),
+Mode (FM), TStep, Skip, Power (e.g. 4.0W), Comment, URCALL, RPT1CALL, RPT2CALL, DVCODE
+```
+
+Notes:
+- `Name` is plain alphanumeric, same restriction as the FT5D (no spaces/underscores recommended).
+- A cheap Baofeng UV-5R's RX/TX range is typically **136–174 MHz and 400–480 MHz only** — it
+  cannot tune airband (108–137 MHz AM); those memories simply get skipped/rejected.
+- Power is a literal value like `4.0W` / `1.0W` (not `High`/`Low` like on the FT5D side).
+
+---
+
 ## Credits / License
 
 Documented by a ham working through it with an AI assistant, June/July 2026. Free to use and
